@@ -1238,6 +1238,25 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
 }
 
 
+/* ---------- products section ---------- */
+.prod-en{margin:-2px 0 14px;color:var(--muted);font-size:.84rem;line-height:1.7;direction:ltr;text-align:right;text-wrap:balance}
+.prod-grid{align-items:start}
+.card.prod-detail .price{margin-block-start:18px}
+.prod-list{list-style:none;margin:14px 0 0;padding:0}
+.prod-list li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-block-end:1px dashed var(--line);font-size:.92rem;color:var(--ink-2)}
+.prod-list li:last-child{border-block-end:0}
+.prod-list i{flex:none;min-width:24px;font-style:normal;font-weight:700;color:var(--red);font-family:var(--f-head)}
+.prod-list b{color:var(--ink);font-weight:600;direction:ltr;unicode-bidi:isolate}
+.prod-list small{display:block;color:var(--muted);font-size:.8rem;margin-block-start:2px}
+.prod-flags{margin-block-start:clamp(18px,2.2vw,26px)}
+.prod-flag h4{margin:0 0 8px;font-family:var(--f-head);font-weight:800;font-size:.95rem}
+.prod-flag.yes h4{color:#4ade80}
+.prod-flag.no h4{color:#f0a92b}
+.prod-flag p{margin:0;color:var(--ink-2);font-size:.92rem}
+.prod-notes{list-style:none;margin:10px 0 0;padding:0}
+.prod-notes li{position:relative;padding-inline-start:16px;color:var(--ink-2);font-size:.92rem;margin-block-start:6px}
+.prod-notes li::before{content:"·";position:absolute;inset-inline-start:0;color:var(--red);font-weight:800}
+
 /* ---------- top index ---------- */
 .idx-bar{border-block-end:1px solid var(--line);background:rgba(255,255,255,.022)}
 .idx-inner{display:flex;align-items:center;gap:14px;padding-block:11px;overflow-x:auto;scrollbar-width:none}
@@ -1290,10 +1309,11 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
     <li><a href="#about" data-sec="about"><span class="n">02</span><span class="t">عنّي</span></a></li>
     <li><a href="#services" data-sec="services"><span class="n">03</span><span class="t">الخدمات</span></a></li>
     <li><a href="#tools" data-sec="tools"><span class="n">04</span><span class="t">الأدوات</span></a></li>
-    <li><a href="#work" data-sec="work"><span class="n">05</span><span class="t">الأعمال</span></a></li>
-    <li><a href="#blog" data-sec="blog"><span class="n">06</span><span class="t">المدوّنة</span></a></li>
-    <li><a href="#faq" data-sec="faq"><span class="n">07</span><span class="t">الأسئلة الشائعة</span></a></li>
-    <li><a href="#contact" data-sec="contact"><span class="n">08</span><span class="t">تواصل</span></a></li>
+    <li><a href="#products" data-sec="products"><span class="n">05</span><span class="t">المنتجات</span></a></li>
+    <li><a href="#work" data-sec="work"><span class="n">06</span><span class="t">الأعمال</span></a></li>
+    <li><a href="#blog" data-sec="blog"><span class="n">07</span><span class="t">المدوّنة</span></a></li>
+    <li><a href="#faq" data-sec="faq"><span class="n">08</span><span class="t">الأسئلة الشائعة</span></a></li>
+    <li><a href="#contact" data-sec="contact"><span class="n">09</span><span class="t">تواصل</span></a></li>
   </ol>
 
   <div class="rail-foot">
@@ -1322,10 +1342,11 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
       <li><a href="#about"><span class="n">02</span>عنّي</a></li>
       <li><a href="#services"><span class="n">03</span>الخدمات</a></li>
       <li><a href="#tools"><span class="n">04</span>الأدوات</a></li>
-      <li><a href="#work"><span class="n">05</span>الأعمال</a></li>
-      <li><a href="#blog"><span class="n">06</span>المدوّنة</a></li>
-      <li><a href="#faq"><span class="n">07</span>الأسئلة الشائعة</a></li>
-      <li><a href="#contact"><span class="n">08</span>تواصل</a></li>
+      <li><a href="#products"><span class="n">05</span>المنتجات</a></li>
+      <li><a href="#work"><span class="n">06</span>الأعمال</a></li>
+      <li><a href="#blog"><span class="n">07</span>المدوّنة</a></li>
+      <li><a href="#faq"><span class="n">08</span>الأسئلة الشائعة</a></li>
+      <li><a href="#contact"><span class="n">09</span>تواصل</a></li>
     </ol>
   </div>
 </nav>
@@ -1680,10 +1701,76 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
 </section>
 
 <!-- 05، الأعمال -->
-<section id="work" class="band" data-section>
+<!-- 05، المنتجات -->
+<section id="products" class="band" data-section>
   <div class="wrap">
     <header class="sec-head">
       <span class="sec-num reveal">05</span>
+      <h2 class="reveal">المنتجات <span class="en">Products</span></h2>
+      <p class="sec-sub reveal">أول حزمة: ١٣ أداة أمن سيبراني بشرح عربي، من نفس السلسلة اللي على القناة.</p>
+    </header>
+
+    <div class="grid grid-2 prod-grid">
+      <article class="card prod prod-detail reveal">
+        <div class="tool-top"><span class="tag">حزمة رقم ١</span></div>
+        <h3>حزمة الأمن السيبراني — ١٣ أداة</h3>
+        <p class="prod-en" dir="ltr">Shakra Cyber Starter Pack — 13 small tools, explained in Arabic</p>
+        <p>ثلاثة عشر أداة صغيرة، كل واحدة بتشرح فكرة أمنية وحدة، مع شرح مكتوب وتمرين بعد كل أداة.</p>
+        <p class="price">5 دولار</p>
+        <p class="delivery">دفعة وحدة · بتوصلك بالإيميل بعد تأكيد الدفع · السعر مبدئي للحزمة الأولى</p>
+        <div class="cta-row">
+          <a class="btn btn-red" href="mailto:majidayehyashakra@gmail.com?subject=%D8%AD%D8%B2%D9%85%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A">اطلب عبر الإيميل</a>
+        </div>
+        <p class="delivery">الدفع: Whish أو USDT، والتفاصيل بتنبعث بالإيميل مع الطلب.</p>
+      </article>
+
+      <article class="card prod reveal">
+        <h3>شو جوّاها</h3>
+        <ul class="prod-list">
+      <li><i>١</i><span><b>vault_demo</b> — كيف بتنحفظ كلمة السر كرموز مش مفهومة<small>التخزين، المفتاح الرئيسي، وليش المفتاح الصح وحده بيرجّعها</small></span></li>
+      <li><i>٢</i><span><b>pwned_check</b> — هل كلمة سرك مسرّبة؟<small>فحص حقيقي على قاعدة Have I Been Pwned، وكلمة السر نفسها ما بتنبعث</small></span></li>
+      <li><i>٣</i><span><b>totp</b> — من وين بيجي رمز التحقق بست أرقام<small>المعيار نفسه اللي بتطبيق المصادقة، مبني من الصفر</small></span></li>
+      <li><i>٤</i><span><b>scam_check</b> — كاشف عبارات الاحتيال<small>استعجال، دفع غريب، جائزة، سرية</small></span></li>
+      <li><i>٥</i><span><b>phish_check</b> — فحص رابط مشبوه<small>حرف @، رقم IP، دومينات فرعية، حروف مشابهة، http</small></span></li>
+      <li><i>٦</i><span><b>iot_audit</b> — فحص أجهزة البيت الذكية<small>أربع نقط على كل جهاز</small></span></li>
+      <li><i>٧</i><span><b>footprint_map</b> — كيف بتتجمع آثارك من منشورات متفرقة<small>وليش الحذف ما بيعني الاختفاء</small></span></li>
+      <li><i>٨</i><span><b>recovery_plan</b> — خطوات الاستعادة بعد تسريب كلمة سر<small>بالترتيب الصحيح، الإيميل أولاً</small></span></li>
+      <li><i>٩</i><span><b>firewall_sim</b> — محاكي جدار ناري<small>اسمح أو امنع، والمنع الافتراضي</small></span></li>
+      <li><i>١٠</i><span><b>update_check</b> — فجوة التحديثات عندك<small>كل تحديث بيسد ثغرة</small></span></li>
+      <li><i>١١</i><span><b>cert_check</b> — شهادة الموقع: مين أصدرها وامتى بتنتهي<small>وبيعطيك مثال موقع منتهي شهادته</small></span></li>
+      <li><i>١٢</i><span><b>roadmap</b> — خطة تعلّم ٦ أشهر<small>كورس، تمارين، شهادة أولى، تخصص</small></span></li>
+      <li><i>١٣</i><span><b>checklist</b> — قائمة أمان شخصية مع نتيجة<small>ستة فحوصات، وكل واحد DONE أو TODO</small></span></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="grid grid-2 prod-flags">
+      <article class="card prod-flag yes reveal">
+        <h4>بتفيدك إذا</h4>
+        <p>بتتعلم أمن سيبراني من الصفر، وبدك كود صغير تفهمه وتغيّره بسرعة، بدل ما تقرا نظريات.</p>
+      </article>
+      <article class="card prod-flag no reveal">
+        <h4>ما بتفيدك إذا</h4>
+        <p>بدك أدوات جاهزة للاستخدام المهني أو حماية جهاز كامل. هاي أمثلة تعليمية ببيانات تجريبية.</p>
+      </article>
+    </div>
+
+    <aside class="pay reveal">
+      <strong>شو لازم تعرف قبل ما تشتري</strong>
+      <ul class="prod-notes">
+        <li>الملفات صغيرة، من ٥ لـ ٤٠ سطر، وبتشتغل على بايثون ٣ لحالها. أداتين بس بتحتاجا إنترنت.</li>
+        <li>كل الشرح والتمارين مكتوبين بالعربي، جوا الحزمة.</li>
+        <li>ما في شهادة، وما في دعم فني مضمون. إذا شي مش واضح بتسأل وبنجاوب.</li>
+        <li>ما في أي بيانات حقيقية لأي حدا جوا الملفات.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="work" class="band band-alt" data-section>
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-num reveal">06</span>
       <h2 class="reveal">الأعمال <span class="en">Work</span></h2>
       <p class="sec-sub reveal">مشاريع على GitHub، كل واحد إله رابط حي بتفتحه وتجرّبه.</p>
     </header>
@@ -1733,11 +1820,11 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
   </div>
 </section>
 
-<!-- 06، المدوّنة -->
-<section id="blog" class="band band-alt" data-section>
+<!-- 07، المدوّنة -->
+<section id="blog" class="band" data-section>
   <div class="wrap">
     <header class="sec-head">
-      <span class="sec-num reveal">06</span>
+      <span class="sec-num reveal">07</span>
       <h2 class="reveal">المدوّنة <span class="en">Blog</span></h2>
       <p class="sec-sub reveal">آخر ما نُشر على shakrama.blogspot.com، منح وكورسات مجانية، مكتوبة بالعربي.</p>
     </header>
@@ -1781,11 +1868,11 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
   </div>
 </section>
 
-<!-- 07، الأسئلة الشائعة -->
-<section id="faq" class="band" data-section>
+<!-- 08، الأسئلة الشائعة -->
+<section id="faq" class="band band-alt" data-section>
   <div class="wrap">
     <header class="sec-head">
-      <span class="sec-num reveal">07</span>
+      <span class="sec-num reveal">08</span>
       <h2 class="reveal">الأسئلة الشائعة <span class="en">FAQ</span></h2>
       <p class="sec-sub reveal">أسئلة بتتكرّر قبل ما يبدأ أي شغل.</p>
     </header>
@@ -1819,11 +1906,11 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
   </div>
 </section>
 
-<!-- 08، تواصل -->
+<!-- 09، تواصل -->
 <section id="contact" class="band band-contact" data-section>
   <div class="wrap">
     <header class="sec-head">
-      <span class="sec-num reveal">08</span>
+      <span class="sec-num reveal">09</span>
       <h2 class="reveal">تواصل <span class="en">Contact</span></h2>
       <p class="sec-sub reveal">أسهل طريق: إيميل. اكتبلي شو بدك ووين وصلت، وبجاوبك.</p>
     </header>
