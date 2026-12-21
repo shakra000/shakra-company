@@ -62,7 +62,6 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-
 /* =========================================================
    Shakra — company page
    dark / red, RTL first, motion that helps the reader move
@@ -434,7 +433,7 @@ h2 .en{
   box-shadow:0 0 12px var(--red);
   flex:none;
 }
-.hero-title{margin:0}
+.hero-title{margin:0;text-align:center}
 .hero-title img{
   width:clamp(240px,34vw,470px);
   filter:drop-shadow(0 6px 44px rgba(255,36,54,.4));
@@ -1041,7 +1040,6 @@ h2 .en{
   border-block-start:1px solid var(--line);
 }
 
-
 /* ---------- hosted viewer adaptation ----------
    The hosted File frame grows with the page, so desktop navigation stays in the page flow. */
 body{padding-inline-start:0 !important;padding-block-start:0 !important}
@@ -1239,6 +1237,22 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
   .shk-page-social{padding-block:12px 24px}
 }
 
+
+/* ---------- top index ---------- */
+.idx-bar{border-block-end:1px solid var(--line);background:rgba(255,255,255,.022)}
+.idx-inner{display:flex;align-items:center;gap:14px;padding-block:11px;overflow-x:auto;scrollbar-width:none}
+.idx-inner::-webkit-scrollbar{display:none}
+.idx-label{flex:none;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.idx-list{display:flex;flex-wrap:nowrap;gap:6px;list-style:none;margin:0;padding:0}
+.idx-list a{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);font-size:.85rem;white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.idx-list a:hover,.idx-list a:focus-visible{color:var(--ink);border-color:var(--red-line);background:var(--red-soft)}
+.idx-list .n{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.06em;color:var(--red)}
+@media(max-width:680px){
+  .idx-inner{gap:10px;padding-block:9px}
+  .idx-label{display:none}
+  .idx-list a{padding:6px 10px;font-size:.8rem}
+}
+
 /* GitHub Pages hosting correction for File-card background bleed. */
 .shk-embed::before{inset:0!important}
 
@@ -1273,12 +1287,12 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
 
   <ol class="rail-list">
     <li><a href="#home" data-sec="home"><span class="n">01</span><span class="t">البداية</span></a></li>
-    <li><a href="#services" data-sec="services"><span class="n">02</span><span class="t">الخدمات</span></a></li>
-    <li><a href="#tools" data-sec="tools"><span class="n">03</span><span class="t">الأدوات</span></a></li>
-    <li><a href="#work" data-sec="work"><span class="n">04</span><span class="t">الأعمال</span></a></li>
-    <li><a href="#blog" data-sec="blog"><span class="n">05</span><span class="t">المدوّنة</span></a></li>
-    <li><a href="#about" data-sec="about"><span class="n">06</span><span class="t">عنّي</span></a></li>
-    <li><a href="#faq" data-sec="faq"><span class="n">07</span><span class="t">أسئلة</span></a></li>
+    <li><a href="#about" data-sec="about"><span class="n">02</span><span class="t">عنّي</span></a></li>
+    <li><a href="#services" data-sec="services"><span class="n">03</span><span class="t">الخدمات</span></a></li>
+    <li><a href="#tools" data-sec="tools"><span class="n">04</span><span class="t">الأدوات</span></a></li>
+    <li><a href="#work" data-sec="work"><span class="n">05</span><span class="t">الأعمال</span></a></li>
+    <li><a href="#blog" data-sec="blog"><span class="n">06</span><span class="t">المدوّنة</span></a></li>
+    <li><a href="#faq" data-sec="faq"><span class="n">07</span><span class="t">الأسئلة الشائعة</span></a></li>
     <li><a href="#contact" data-sec="contact"><span class="n">08</span><span class="t">تواصل</span></a></li>
   </ol>
 
@@ -1300,6 +1314,22 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
 
 <main>
 
+<nav class="idx-bar" aria-label="فهرس الصفحة">
+  <div class="wrap idx-inner">
+    <span class="idx-label">الفهرس</span>
+    <ol class="idx-list">
+      <li><a href="#home"><span class="n">01</span>البداية</a></li>
+      <li><a href="#about"><span class="n">02</span>عنّي</a></li>
+      <li><a href="#services"><span class="n">03</span>الخدمات</a></li>
+      <li><a href="#tools"><span class="n">04</span>الأدوات</a></li>
+      <li><a href="#work"><span class="n">05</span>الأعمال</a></li>
+      <li><a href="#blog"><span class="n">06</span>المدوّنة</a></li>
+      <li><a href="#faq"><span class="n">07</span>الأسئلة الشائعة</a></li>
+      <li><a href="#contact"><span class="n">08</span>تواصل</a></li>
+    </ol>
+  </div>
+</nav>
+
 <!-- 01، البداية -->
 <section id="home" class="hero" data-section>
   <canvas id="rain" class="hero-rain" aria-hidden="true"></canvas>
@@ -1319,45 +1349,52 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
       <li>من لبنان</li>
     </ul>
   </div>
-  <a class="scroll-hint" href="#services" aria-label="انزل للخدمات"><span aria-hidden="true"></span></a>
+  <a class="scroll-hint" href="#about" aria-label="انزل للأسفل"><span aria-hidden="true"></span></a>
 </section>
 
-<section class="band band-alt shk-highlights" aria-label="لمحة سريعة عن شقرا">
-  <div class="wrap">
+<!-- 02، عنّي -->
+<section id="about" class="band band-alt" data-section>
+  <div class="wrap about">
     <header class="sec-head">
-      <h2 class="reveal">لمحة سريعة <span class="en">Quick look</span></h2>
-      <p class="sec-sub reveal">ثلاث خدمات وثلاث أدوات، والتفاصيل الكاملة تحت.</p>
+      <span class="sec-num reveal">02</span>
+      <h2 class="reveal">عنّي <span class="en">About</span></h2>
     </header>
-    <h3 class="shk-highlight-label">خدمات</h3>
-    <div class="grid grid-3">
-      <article class="card shk-highlight-card"><h3>متابعة وتصحيح بالرسائل</h3><p>تصحيح وملاحظات ومتابعة للأسئلة بالرسائل.</p></article>
-      <article class="card shk-highlight-card"><h3>خطة دراسة شخصية</h3><p>خطة مكتوبة تناسب مستواك ووقتك وأهدافك.</p></article>
-      <article class="card shk-highlight-card"><h3>شرح مكتوب أو فيديو قصير</h3><p>شرح واضح لموضوع واحد صعب عليك.</p></article>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="reveal">أنا ماجدة شقرا، حاصلة على بكالوريوس في علوم الحاسوب من جامعة الشعب (<span class="nw" dir="ltr">University of the People</span>)، وأتابع ماجستير الهندسة المالية في <span class="nw" dir="ltr">WorldQuant University</span>، قيد الإنجاز.</p>
+        <p class="reveal">أدرّس منذ ٢٠١٨، وأقود مجتمعات تعلّم مجانية منذ أربع سنوات عبر <span class="nw" dir="ltr">Shakra</span>. المحتوى بالعربي والإنجليزي، لمبتدئين وناس ما تربّت حول الكمبيوتر.</p>
+        <p class="reveal">شغلي بين الأمن السيبراني والواجهات: أدوات صغيرة بتشرح شو عم يعمل النظام، وصفحات بتخلي المعلومة مقروءة.</p>
+        <p class="reveal">لدي نحو ٦٠ شارة موثّقة على <span class="nw" dir="ltr">Credly</span>، بينها شارات من <span dir="ltr">IBM</span> و<span dir="ltr">Google</span> و<span dir="ltr">Cisco</span> و<span dir="ltr">WorldQuant</span>. وأكملت دورة <span class="nw" dir="ltr">ISC2 Certified in Cybersecurity</span> عبر <span class="nw" dir="ltr">Coursera</span>، وهي دورة تدريبية وليست شهادة <span dir="ltr">CC</span> الرسمية. <a class="inline-link" href="https://www.credly.com/users/majeda-shakra" target="_blank" rel="noopener noreferrer">ملفي على Credly</a>.</p>
+      </div>
+
+      <ul class="facts">
+        <li class="reveal" style="--d:.0s"><span class="k">الدراسة</span><span class="v">علوم حاسوب، <span class="nw" dir="ltr">University of the People</span></span></li>
+        <li class="reveal" style="--d:.05s"><span class="k">كمان</span><span class="v">ماجستير هندسة مالية، <span class="nw" dir="ltr">WorldQuant University</span> (قيد الإنجاز)</span></li>
+        <li class="reveal" style="--d:.1s"><span class="k">تدريس</span><span class="v">من ٢٠١٨، خصوصي وفي معهد</span></li>
+        <li class="reveal" style="--d:.15s"><span class="k">مجتمعات</span><span class="v">أربع سنوات بمجتمعات تعلّم مجانية</span></li>
+        <li class="reveal" style="--d:.2s"><span class="k">اللغات</span><span class="v">عربي وإنجليزي</span></li>
+        <li class="reveal" style="--d:.25s"><span class="k">شارات ودورات</span><span class="v">نحو ٦٠ شارة على <a class="inline-link" href="https://www.credly.com/users/majeda-shakra" target="_blank" rel="noopener noreferrer">Credly</a>، منها IBM وGoogle وCisco وWorldQuant، ودورة ISC2 Certified in Cybersecurity عبر Coursera، دورة وليست شهادة CC الرسمية</span></li>
+      </ul>
     </div>
-    <h3 class="shk-highlight-label">أدوات مميزة</h3>
-    <div class="grid grid-3">
-      <article class="card shk-highlight-card"><h3>قراءة سجلات الدخول</h3><p>مراجعة محاولات SSH الفاشلة داخل المتصفح.</p><a class="go" href="https://shakra000.github.io/shakra-linux-logins/" target="_blank" rel="noopener noreferrer">افتح الأداة <span aria-hidden="true">←</span></a></article>
-      <article class="card shk-highlight-card"><h3>فحص صلاحيات الملفات</h3><p>فهم صلاحيات الملفات والتنبيه إلى الإعدادات الخطرة.</p><a class="go" href="https://shakra000.github.io/shakra-linux-perms/" target="_blank" rel="noopener noreferrer">افتح الأداة <span aria-hidden="true">←</span></a></article>
-      <article class="card shk-highlight-card"><h3>مولّد ومحلّل كلمات المرور</h3><p>إنشاء كلمات مرور وفحصها داخل المتصفح.</p><a class="go" href="https://shakra000.github.io/PasswordGeneratorAndAnalyzer/" target="_blank" rel="noopener noreferrer">افتح الأداة <span aria-hidden="true">←</span></a></article>
-    </div>
-    <h3 class="shk-highlight-label">روابط سريعة</h3>
-    <nav class="shk-quick-links" aria-label="روابط سريعة للأقسام">
-      <a class="btn btn-ghost" href="#services">الخدمات</a>
-      <a class="btn btn-ghost" href="#tools">الأدوات</a>
-      <a class="btn btn-ghost" href="#work">الأعمال</a>
-      <a class="btn btn-ghost" href="#blog">المدوّنة</a>
-      <a class="btn btn-ghost" href="#about">عنّي</a>
-      <a class="btn btn-ghost" href="#faq">أسئلة</a>
-      <a class="btn btn-ghost" href="#contact">تواصل</a>
-    </nav>
+
+    <ul class="skills" aria-label="ما أشتغل به">
+      <li class="reveal" style="--d:.0s">HTML</li>
+      <li class="reveal" style="--d:.04s">CSS</li>
+      <li class="reveal" style="--d:.08s">JavaScript</li>
+      <li class="reveal" style="--d:.12s">Python</li>
+      <li class="reveal" style="--d:.16s">Linux</li>
+      <li class="reveal" style="--d:.2s">Git &amp; GitHub</li>
+      <li class="reveal" style="--d:.24s">عربي / إنجليزي</li>
+    </ul>
   </div>
 </section>
 
-<!-- 02، الخدمات -->
+<!-- 03، الخدمات -->
 <section id="services" class="band" data-section>
   <div class="wrap">
     <header class="sec-head">
-      <span class="sec-num reveal">02</span>
+      <span class="sec-num reveal">03</span>
       <h2 class="reveal">الخدمات <span class="en">Services</span></h2>
       <p class="sec-sub reveal">خدمات بأسعار مكتوبة، بتعرف شو بتاخد قبل ما يبدأ أي شي. صفحات الويب والقوالب في قسم الأدوات.</p>
     </header>
@@ -1365,7 +1402,7 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
     <div class="grid grid-3">
       <article class="card svc reveal" style="--d:0.00s">
         <h3>متابعة وتصحيح بالرسائل</h3>
-        <p>تصحيح وملاحظات ومتابعة أسئلتك بالرسائل.</p>
+        <p>متابعة درس أو كورس كامل بالرسائل: بتراسلني أول بأول بأسئلتك وواجباتك، وأنا بجاوب وبصحّح شغلك كأني المدرّس، خلال الأسبوع.</p>
         <p class="price">١٥ دولار / أسبوع</p>
       </article>
       <article class="card svc reveal" style="--d:0.04s">
@@ -1410,12 +1447,12 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
       </article>
       <article class="card svc reveal" style="--d:0.36s">
         <h3>إرشاد للتقديم على منحة</h3>
-        <p>منراجع الشروط والأوراق ومنرتّب الخطوات، والمتقدّم بيكمّل الطلب.</p>
+        <p>منراجع الشروط والأوراق ومنرتّب الخطوات، وبعدها المتقدّم بيكمّل الطلب ويقدّمه بنفسه.</p>
         <p class="price">٢٠ دولار</p>
       </article>
       <article class="card svc reveal" style="--d:0.40s">
-        <h3>مساعدة كاملة بطلب منحة</h3>
-        <p>إذا المنحة بتسمح: منرتّب رسالتك من كلامك، منعبّي الطلب ومنقدّمه بإذنك بعد ما توافق على النص النهائي.</p>
+        <h3>منقدّم على المنحة عنك</h3>
+        <p>الفرق عن الإرشاد: هون أنا اللي بعبّي الطلب وبقدّمه عنك بإذنك، بعد ما توافق على النص النهائي، وإذا المنحة بتسمح بالتقديم من طرف تالت.</p>
         <p class="price">٥٠ دولار</p>
       </article>
     </div>
@@ -1427,11 +1464,11 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
   </div>
 </section>
 
-<!-- 03، الأدوات -->
+<!-- 04، الأدوات -->
 <section id="tools" class="band band-alt" data-section>
   <div class="wrap">
     <header class="sec-head">
-      <span class="sec-num reveal">03</span>
+      <span class="sec-num reveal">04</span>
       <h2 class="reveal">الأدوات <span class="en">Tools</span></h2>
       <p class="sec-sub reveal">أدوات وقوالب جاهزة: بتشوفها وتجرّبها من هون، وبتطلبها بالإيميل.</p>
     </header>
@@ -1642,11 +1679,11 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
   </div>
 </section>
 
-<!-- 04، الأعمال -->
+<!-- 05، الأعمال -->
 <section id="work" class="band" data-section>
   <div class="wrap">
     <header class="sec-head">
-      <span class="sec-num reveal">04</span>
+      <span class="sec-num reveal">05</span>
       <h2 class="reveal">الأعمال <span class="en">Work</span></h2>
       <p class="sec-sub reveal">مشاريع على GitHub، كل واحد إله رابط حي بتفتحه وتجرّبه.</p>
     </header>
@@ -1696,11 +1733,11 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
   </div>
 </section>
 
-<!-- 05، المدوّنة -->
+<!-- 06، المدوّنة -->
 <section id="blog" class="band band-alt" data-section>
   <div class="wrap">
     <header class="sec-head">
-      <span class="sec-num reveal">05</span>
+      <span class="sec-num reveal">06</span>
       <h2 class="reveal">المدوّنة <span class="en">Blog</span></h2>
       <p class="sec-sub reveal">آخر ما نُشر على shakrama.blogspot.com، منح وكورسات مجانية، مكتوبة بالعربي.</p>
     </header>
@@ -1744,51 +1781,12 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
   </div>
 </section>
 
-<!-- 06، عنّي -->
-<section id="about" class="band" data-section>
-  <div class="wrap about">
-    <header class="sec-head">
-      <span class="sec-num reveal">06</span>
-      <h2 class="reveal">عنّي <span class="en">About</span></h2>
-    </header>
-
-    <div class="about-grid">
-      <div class="about-text">
-        <p class="reveal">أنا ماجدة شقرا، حاصلة على بكالوريوس في علوم الحاسوب من جامعة الشعب (<span class="nw" dir="ltr">University of the People</span>)، وأتابع ماجستير الهندسة المالية في <span class="nw" dir="ltr">WorldQuant University</span>، قيد الإنجاز.</p>
-        <p class="reveal">أدرّس منذ ٢٠١٨، وأقود مجتمعات تعلّم مجانية منذ أربع سنوات عبر <span class="nw" dir="ltr">Shakra</span>. المحتوى بالعربي والإنجليزي، لمبتدئين وناس ما تربّت حول الكمبيوتر.</p>
-        <p class="reveal">شغلي بين الأمن السيبراني والواجهات: أدوات صغيرة بتشرح شو عم يعمل النظام، وصفحات بتخلي المعلومة مقروءة.</p>
-        <p class="reveal">لدي نحو ٦٠ شارة موثّقة على <span class="nw" dir="ltr">Credly</span>، بينها شارات من <span dir="ltr">IBM</span> و<span dir="ltr">Google</span> و<span dir="ltr">Cisco</span> و<span dir="ltr">WorldQuant</span>. وأكملت دورة <span class="nw" dir="ltr">ISC2 Certified in Cybersecurity</span> عبر <span class="nw" dir="ltr">Coursera</span>، وهي دورة تدريبية وليست شهادة <span dir="ltr">CC</span> الرسمية. <a class="inline-link" href="https://www.credly.com/users/majeda-shakra" target="_blank" rel="noopener noreferrer">ملفي على Credly</a>.</p>
-      </div>
-
-      <ul class="facts">
-        <li class="reveal" style="--d:.0s"><span class="k">الدراسة</span><span class="v">علوم حاسوب، <span class="nw" dir="ltr">University of the People</span></span></li>
-        <li class="reveal" style="--d:.05s"><span class="k">كمان</span><span class="v">ماجستير هندسة مالية، <span class="nw" dir="ltr">WorldQuant University</span> (قيد الإنجاز)</span></li>
-        <li class="reveal" style="--d:.1s"><span class="k">تدريس</span><span class="v">من ٢٠١٨، خصوصي وفي معهد</span></li>
-        <li class="reveal" style="--d:.15s"><span class="k">مجتمعات</span><span class="v">أربع سنوات بمجتمعات تعلّم مجانية</span></li>
-        <li class="reveal" style="--d:.2s"><span class="k">اللغات</span><span class="v">عربي وإنجليزي</span></li>
-        <li class="reveal" style="--d:.25s"><span class="k">الشارات</span><span class="v">نحو ٦٠ شارة على <a class="inline-link" href="https://www.credly.com/users/majeda-shakra" target="_blank" rel="noopener noreferrer">Credly</a>، منها IBM وGoogle وCisco وWorldQuant</span></li>
-        <li class="reveal" style="--d:.3s"><span class="k">دورة</span><span class="v">ISC2 Certified in Cybersecurity عبر Coursera، دورة وليست شهادة CC الرسمية</span></li>
-      </ul>
-    </div>
-
-    <ul class="skills" aria-label="ما أشتغل به">
-      <li class="reveal" style="--d:.0s">HTML</li>
-      <li class="reveal" style="--d:.04s">CSS</li>
-      <li class="reveal" style="--d:.08s">JavaScript</li>
-      <li class="reveal" style="--d:.12s">Python</li>
-      <li class="reveal" style="--d:.16s">Linux</li>
-      <li class="reveal" style="--d:.2s">Git &amp; GitHub</li>
-      <li class="reveal" style="--d:.24s">عربي / إنجليزي</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 07، أسئلة -->
-<section id="faq" class="band band-alt" data-section>
+<!-- 07، الأسئلة الشائعة -->
+<section id="faq" class="band" data-section>
   <div class="wrap">
     <header class="sec-head">
       <span class="sec-num reveal">07</span>
-      <h2 class="reveal">أسئلة <span class="en">FAQ</span></h2>
+      <h2 class="reveal">الأسئلة الشائعة <span class="en">FAQ</span></h2>
       <p class="sec-sub reveal">أسئلة بتتكرّر قبل ما يبدأ أي شغل.</p>
     </header>
 
@@ -1880,8 +1878,6 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
 </footer>
 
 <button class="to-top" id="toTop" aria-label="ارجع لفوق" hidden>↑</button>
-
-
 
 </div>
 <script>
@@ -2097,3 +2093,4 @@ setupPage();
 </script>
 </body>
 </html>
+
