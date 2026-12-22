@@ -1248,6 +1248,9 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
 .prod-list i{flex:none;min-width:24px;font-style:normal;font-weight:700;color:var(--red);font-family:var(--f-head)}
 .prod-list b{color:var(--ink);font-weight:600;direction:ltr;unicode-bidi:isolate}
 .prod-list small{display:block;color:var(--muted);font-size:.8rem;margin-block-start:2px}
+.prod-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.prod-steps li{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;line-height:1.7;color:var(--ink-2)}
+.prod-steps i{flex:none;width:22px;height:22px;margin-block-start:2px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--red-line);background:var(--red-soft);color:var(--red);font-style:normal;font-size:.72rem;font-weight:700;font-family:var(--f-head)}
 .prod-flags{margin-block-start:clamp(18px,2.2vw,26px)}
 .prod-flag h4{margin:0 0 8px;font-family:var(--f-head);font-weight:800;font-size:.95rem}
 .prod-flag.yes h4{color:#4ade80}
@@ -1716,12 +1719,16 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
         <h3>حزمة الأمن السيبراني — ١٣ أداة</h3>
         <p class="prod-en" dir="ltr">Shakra Cyber Starter Pack — 13 small tools, explained in Arabic</p>
         <p>ثلاثة عشر أداة صغيرة، كل واحدة بتشرح فكرة أمنية وحدة، مع شرح مكتوب وتمرين بعد كل أداة.</p>
-        <p class="price">5 دولار</p>
-        <p class="delivery">دفعة وحدة · بتوصلك بالإيميل بعد تأكيد الدفع · السعر مبدئي للحزمة الأولى</p>
+        <p class="price">٥ دولار</p>
+        <p class="delivery">دفعة وحدة · السعر مبدئي للحزمة الأولى</p>
+        <ol class="prod-steps">
+          <li><i>١</i><span>بتطلب بالإيميل، وبتكتب اسم الحزمة بعنوان الرسالة.</span></li>
+          <li><i>٢</i><span>بترد عليك بتفاصيل الدفع: Whish أو USDT.</span></li>
+          <li><i>٣</i><span>بعد تأكيد الدفع بتوصلك الملفات بالإيميل، مع دليل التشغيل على ويندوز وماك وأونلاين.</span></li>
+        </ol>
         <div class="cta-row">
           <a class="btn btn-red" href="mailto:majidayehyashakra@gmail.com?subject=%D8%AD%D8%B2%D9%85%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A">اطلب عبر الإيميل</a>
         </div>
-        <p class="delivery">الدفع: Whish أو USDT، والتفاصيل بتنبعث بالإيميل مع الطلب.</p>
       </article>
 
       <article class="card prod reveal">
@@ -1896,7 +1903,7 @@ body{padding-inline-start:0 !important;padding-block-start:0 !important}
       </details>
       <details class="reveal">
         <summary>الأدوات مجانية؟</summary>
-        <div class="faq-body"><p>كل أداة بتجرّبها من المتصفح مجاناً وبلا تثبيت. إذا بدك الكود المصدري، راسلني على الإيميل.</p></div>
+        <div class="faq-body"><p>كل أداة بتجرّبها من المتصفح مجاناً وبلا تثبيت. الكود المصدري والشرح العربي بيجوا بحزمة مدفوعة، زي «حزمة الأمن السيبراني — ١٣ أداة» فوق. وإذا بدك غيرها، راسلني على الإيميل.</p></div>
       </details>
       <details class="reveal">
         <summary>بتشتغل بالعربي والإنجليزي؟</summary>
@@ -2180,4 +2187,5 @@ setupPage();
 </script>
 </body>
 </html>
+
 
