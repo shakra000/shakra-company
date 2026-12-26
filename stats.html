@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08090d">
+<title>إحصائيات الموقع — Shakra</title>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url('./Cairo-800-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url('./Cairo-800-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('./IBMPlexSansArabic-400-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('./IBMPlexSansArabic-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{
+  --bg:#07090f;--bg-2:#0a0d14;--panel:#10141d;--line:rgba(255,255,255,.08);
+  --red:#ff2436;--red-soft:rgba(255,36,54,.10);--red-line:rgba(255,36,54,.34);
+  --ink:#f5f0f0;--ink-2:#c7bcbd;--muted:#8d8284;--radius:18px;
+  --f-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --f-head:'Cairo','IBM Plex Sans Arabic',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,rgba(255,36,54,.10),transparent 70%),var(--bg);
+  color:var(--ink);font-family:var(--f-body);line-height:1.75;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,28px) 64px}
+h1{font-family:var(--f-head);font-weight:800;font-size:clamp(1.5rem,4.4vw,2.1rem);margin:0 0 6px}
+h2{font-family:var(--f-head);font-weight:800;font-size:1rem;margin:34px 0 12px;color:var(--ink)}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 26px;direction:ltr;text-align:right}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;text-align:center}
+.card .k{display:block;color:var(--muted);font-size:.78rem;margin-bottom:6px}
+.card strong{font-family:var(--f-head);font-weight:800;font-size:clamp(1.3rem,4.6vw,1.8rem);color:var(--red);font-variant-numeric:tabular-nums}
+.card.alt strong{color:var(--ink)}
+.days{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
+.days li{display:grid;grid-template-columns:5.4rem 1fr 3rem;align-items:center;gap:10px;padding:10px 14px;border-block-end:1px solid var(--line);font-size:.88rem}
+.days li:last-child{border-block-end:0}
+.days .d{color:var(--ink-2);font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.days .bar{height:8px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.days .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),rgba(255,36,54,.55));border-radius:999px}
+.days .n{text-align:left;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr}
+.note{color:var(--muted);font-size:.82rem;margin:18px 0 0}
+.note.err{color:#f0a92b}
+button{font-family:inherit;font-size:.85rem;color:var(--ink);background:rgba(255,255,255,.03);
+  border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;margin-block-start:22px}
+button:hover{border-color:var(--red-line);background:var(--red-soft)}
+@media (max-width:520px){.cards{grid-template-columns:1fr;gap:10px}.card{display:flex;align-items:center;justify-content:space-between;text-align:right;padding:14px 16px}.card .k{margin:0}.days li{grid-template-columns:4.6rem 1fr 2.6rem;padding:9px 12px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>إحصائيات الموقع</h1>
+  <p class="sub">shakra000.github.io/shakra-company</p>
+
+  <section class="cards">
+    <div class="card"><span class="k">إجمالي الزيارات</span><strong id="total">—</strong></div>
+    <div class="card"><span class="k">زيارات اليوم</span><strong id="today">—</strong></div>
+    <div class="card alt"><span class="k">آخر ٧ أيام</span><strong id="week">—</strong></div>
+  </section>
+
+  <h2>آخر ٧ أيام</h2>
+  <ul class="days" id="days"><li><span class="d">…</span><span class="bar"></span><span class="n">—</span></li></ul>
+
+  <p class="note">هالعدّاد بلا كوكيز وبلا بيانات شخصية: بيعدّ عدد فتحات الصفحة الرئيسية بس (مو زوار فريدين). الأرقام بتتحدّث كل ما تفتح هالصفحة.</p>
+  <p class="note" id="stamp"></p>
+  <button type="button" id="again">حدّثي الأرقام</button>
+</main>
+
+<script>
+(function(){
+  var NS = 'shakra-company';
+  var API = 'https://abacus.jasoncameron.dev/get/' + NS + '/';
+  var DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var MONTHS = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function keyOf(d){ return 'd-' + d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+  function get(key){
+    return fetch(API + key, {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ return j && typeof j.value === 'number' ? j.value : null; })
+      .catch(function(){ return null; });
+  }
+  function fmt(n){ return n === null || n === undefined ? '—' : n.toLocaleString('en-US'); }
+
+  function load(){
+    var today = new Date();
+    var week = [];
+    for (var i = 6; i >= 0; i--){
+      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+      week.push(d);
+    }
+    Promise.all([get('visits')].concat(week.map(function(d){ return get(keyOf(d)); })))
+      .then(function(values){
+        var total = values[0];
+        var days = values.slice(1);
+        var sum = days.reduce(function(a, b){ return a + (b || 0); }, 0);
+        document.getElementById('total').textContent = fmt(total);
+        document.getElementById('today').textContent = fmt(days[days.length-1] || 0);
+        document.getElementById('week').textContent = fmt(sum);
+        var max = Math.max.apply(null, days.concat([1]));
+        var list = document.getElementById('days');
+        list.innerHTML = '';
+        week.forEach(function(d, idx){
+          var n = days[idx] || 0;
+          var li = document.createElement('li');
+          var label = DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
+          li.innerHTML = '<span class="d">' + label + '</span>' +
+                         '<span class="bar"><i style="width:' + Math.round((n / max) * 100) + '%"></i></span>' +
+                         '<span class="n">' + n + '</span>';
+          list.appendChild(li);
+        });
+        var stamp = document.getElementById('stamp');
+        stamp.className = 'note';
+        stamp.textContent = 'آخر تحديث: ' + new Date().toLocaleString('en-GB');
+      })
+      .catch(function(){
+        var stamp = document.getElementById('stamp');
+        stamp.className = 'note err';
+        stamp.textContent = 'ما قدرنا نجيب الأرقام هالمرة. جرّبي تحديث الصفحة بعد شوي.';
+      });
+  }
+
+  document.getElementById('again').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>
