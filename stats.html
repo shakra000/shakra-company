@@ -31,9 +31,9 @@ h2{font-family:var(--f-head);font-weight:800;font-size:1rem;margin:34px 0 12px;c
 .card strong{font-family:var(--f-head);font-weight:800;font-size:clamp(1.3rem,4.6vw,1.8rem);color:var(--red);font-variant-numeric:tabular-nums}
 .card.alt strong{color:var(--ink)}
 .days{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
-.days li{display:grid;grid-template-columns:5.4rem 1fr 3rem;align-items:center;gap:10px;padding:10px 14px;border-block-end:1px solid var(--line);font-size:.88rem}
+.days li{display:grid;grid-template-columns:7.4rem 1fr 3rem;align-items:center;gap:10px;padding:10px 14px;border-block-end:1px solid var(--line);font-size:.88rem}
 .days li:last-child{border-block-end:0}
-.days .d{color:var(--ink-2);font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.days .d{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .days .bar{height:8px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
 .days .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),rgba(255,36,54,.55));border-radius:999px}
 .days .n{text-align:left;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr}
@@ -42,7 +42,7 @@ h2{font-family:var(--f-head);font-weight:800;font-size:1rem;margin:34px 0 12px;c
 button{font-family:inherit;font-size:.85rem;color:var(--ink);background:rgba(255,255,255,.03);
   border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;margin-block-start:22px}
 button:hover{border-color:var(--red-line);background:var(--red-soft)}
-@media (max-width:520px){.cards{grid-template-columns:1fr;gap:10px}.card{display:flex;align-items:center;justify-content:space-between;text-align:right;padding:14px 16px}.card .k{margin:0}.days li{grid-template-columns:4.6rem 1fr 2.6rem;padding:9px 12px}}
+@media (max-width:520px){.cards{grid-template-columns:1fr;gap:10px}.card{display:flex;align-items:center;justify-content:space-between;text-align:right;padding:14px 16px}.card .k{margin:0}.days li{grid-template-columns:6.2rem 1fr 2.6rem;padding:9px 12px}}
 </style>
 </head>
 <body>
@@ -102,7 +102,7 @@ button:hover{border-color:var(--red-line);background:var(--red-soft)}
         week.forEach(function(d, idx){
           var n = days[idx] || 0;
           var li = document.createElement('li');
-          var label = DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
+          var label = DAYS[d.getDay()] + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth()+1);
           li.innerHTML = '<span class="d">' + label + '</span>' +
                          '<span class="bar"><i style="width:' + Math.round((n / max) * 100) + '%"></i></span>' +
                          '<span class="n">' + n + '</span>';
@@ -110,7 +110,8 @@ button:hover{border-color:var(--red-line);background:var(--red-soft)}
         });
         var stamp = document.getElementById('stamp');
         stamp.className = 'note';
-        stamp.textContent = 'آخر تحديث: ' + new Date().toLocaleString('en-GB');
+        var now = new Date();
+        stamp.textContent = 'آخر تحديث: ' + pad(now.getDate()) + '/' + pad(now.getMonth()+1) + '/' + now.getFullYear() + ' · ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
       })
       .catch(function(){
         var stamp = document.getElementById('stamp');
